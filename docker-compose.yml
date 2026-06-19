@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  bot-veicoli:
+    build: .                  # Dice a Docker di usare il Dockerfile in questa cartella
+    container_name: bot_bonus_veicoli
+    restart: unless-stopped   # Se il TrueNAS si riavvia, il bot riparte da solo
+    volumes:
+      - ./data:/app/data      # Collega la cartella './data' di TrueNAS alla cartella '/app/data' del container
+    environment:
+      - TZ=Europe/Rome        # Imposta l'orario italiano corretto per i log e il CSV
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    
